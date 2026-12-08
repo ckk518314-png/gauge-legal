@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gauge — Documentation</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:40px auto;padding:0 20px;line-height:1.6;color:#172b4d}code{background:#f4f5f7;padding:2px 6px;border-radius:3px}pre{background:#f4f5f7;padding:12px;border-radius:4px;overflow:auto}</style>
+</head>
+<body>
+<h1>Gauge — First-Article Inspection</h1>
+<p>Gauge turns first-article inspection measurements into a ship / rework / reject
+verdict that cannot be gamed. A deterministic tolerance engine judges every
+measured item against the drawing: same numbers, same verdict, zero LLM calls.</p>
+
+<h2>Getting started</h2>
+<ol>
+<li>Install Gauge on your Jira Cloud site from the Atlassian Marketplace.</li>
+<li>Open <strong>Apps &rarr; Gauge Lots</strong> to see the bundled demo lots and their verdicts.</li>
+<li>Open any Jira issue and add the Gauge panel from <strong>View app actions</strong>.</li>
+</ol>
+
+<h2>Import your own lot (CSV)</h2>
+<p>Paste inspection CSV into the issue panel or the Gauge Lots board. Required
+columns: <code>lot_id,item_id,item_name,lower,upper,piece1</code>. Optional:
+<code>part_code,part_name,supplier_verdict,issue_key,spec,unit,key,piece2,note</code>.
+Mark key characteristics with <code>key=true</code>. Invalid data rejects the
+whole import instead of creating a partial verdict. Re-importing the same
+<code>lot_id</code> updates measurements while preserving waivers and rework links.</p>
+<pre>lot_id,item_id,item_name,lower,upper,piece1,key
+LOT-1,BR-01,Bore diameter,9.98,10.02,10.05,true
+LOT-1,BR-02,Chamfer,0.4,0.6,0.5,false</pre>
+
+<h2>Rules</h2>
+<ul>
+<li>Marking a lot PASS is blocked when a key characteristic failed.</li>
+<li>Key characteristics can never be waived — rework the lot or reject it.</li>
+<li>Non-key items can be waived only by a named approver with a written reason.</li>
+<li>Unmeasured items are shown separately and never assumed.</li>
+</ul>
+
+<h2>Rovo agent</h2>
+<p>Ask the Gauge Inspector: &ldquo;Can we ship lot GAUGE-12?&rdquo;, &ldquo;List all
+inspection lots&rdquo;, or &ldquo;Who waived what on this lot?&rdquo; The agent answers
+with exact failures, specs and measured values, imports CSV, and raises rework
+subtasks idempotently.</p>
+
+<h2>Support</h2>
+<p>Email: <a href="mailto:kle518314@hotmail.com">kle518314@hotmail.com</a></p>
+<p><a href="privacy.html">Privacy policy</a> &middot; <a href="terms.html">Terms of service</a></p>
+</body>
+</html>
